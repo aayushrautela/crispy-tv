@@ -56,6 +56,8 @@ class UpNextService constructor(
             progressPercent = 0.0,
             lastUpdatedEpochMs = parseUpNextDate(view.lastInteractedAt),
             artworkUrl = view.show?.images?.artwork?.medium,
+            artworkHighUrl = view.show?.images?.artwork?.high,
+            artworkLowUrl = view.show?.images?.artwork?.low,
         )
     }
 

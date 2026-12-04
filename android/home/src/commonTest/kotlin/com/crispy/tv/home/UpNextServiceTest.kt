@@ -164,7 +164,15 @@ class UpNextServiceTest {
         signedIn()
         backend.withUpNext(
             row(
-                show = mediaCard("show-1", title = "The Series", images = images(artwork = "art.jpg")),
+                show = mediaCard(
+                    "show-1",
+                    title = "The Series",
+                    images = images(
+                        artwork = "art-medium.jpg",
+                        artworkHigh = "art-high.jpg",
+                        artworkLow = "art-low.jpg",
+                    ),
+                ),
                 nextEpisode = mediaCard(
                     itemId = "ep-1",
                     title = "The One",
@@ -186,7 +194,9 @@ class UpNextServiceTest {
         assertEquals(2, canonical.season)
         assertEquals(5, canonical.episode)
         assertEquals(0.0, canonical.progressPercent)
-        assertEquals("art.jpg", canonical.artworkUrl)
+        assertEquals("art-medium.jpg", canonical.artworkUrl)
+        assertEquals("art-high.jpg", canonical.artworkHighUrl)
+        assertEquals("art-low.jpg", canonical.artworkLowUrl)
         // The rail subtitle is "S02E05: The One" -- the season/episode code and the
         // episode name joined. Both halves are this batch's padStart port.
         assertEquals("S02E05: The One", item.subtitle)

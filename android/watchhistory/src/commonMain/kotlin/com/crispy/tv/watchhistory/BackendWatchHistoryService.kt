@@ -638,6 +638,8 @@ class BackendWatchHistoryService(
             subtitle = buildContinueWatchingSubtitle(type, seasonNumber, episodeNumber),
             absoluteEpisodeNumber = null,
             genre = genres.firstOrNull(),
+            artworkHighUrl = images.artwork.high,
+            artworkLowUrl = images.artwork.low,
         )
     }
 

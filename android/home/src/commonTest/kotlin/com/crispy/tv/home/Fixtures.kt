@@ -21,9 +21,14 @@ import com.crispy.tv.images.ResponsiveImageSet
 
 private val NO_IMAGES = ResponsiveImageSet(low = null, medium = null, high = null)
 
-/** Artwork and still URLs, or nulls. The two services read `.medium` only. */
-internal fun images(artwork: String? = null, still: String? = null) = ClientImages(
-    artwork = ResponsiveImageSet(low = artwork, medium = artwork, high = artwork),
+/** Artwork and still URLs, or nulls. Artwork tiers default to the same URL. */
+internal fun images(
+    artwork: String? = null,
+    still: String? = null,
+    artworkHigh: String? = artwork,
+    artworkLow: String? = artwork,
+) = ClientImages(
+    artwork = ResponsiveImageSet(low = artworkLow, medium = artwork, high = artworkHigh),
     logo = NO_IMAGES,
     still = ResponsiveImageSet(low = still, medium = still, high = still),
 )

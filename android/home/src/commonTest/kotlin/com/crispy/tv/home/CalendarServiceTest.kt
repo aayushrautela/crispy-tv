@@ -348,7 +348,12 @@ class CalendarServiceTest {
                     title = "The One",
                     overview = "An overview",
                     releaseDate = "2026-01-10T00:00:00Z",
-                    images = images(artwork = "https://img/art.jpg", still = "https://img/still.jpg"),
+                    images = images(
+                        artwork = "https://img/art-medium.jpg",
+                        still = "https://img/still.jpg",
+                        artworkHigh = "https://img/art-high.jpg",
+                        artworkLow = "https://img/art-low.jpg",
+                    ),
                     parent = parentRef("series-3", seriesTitle = "The Series", seasonNumber = 2, episodeNumber = 5),
                 ),
             ),
@@ -367,8 +372,35 @@ class CalendarServiceTest {
         assertEquals(5, item.episode)
         assertEquals(1, item.episodeCount)
         assertFalse(item.isGroup)
+        assertEquals("https://img/art-medium.jpg", item.artworkUrl)
+        assertEquals("https://img/art-high.jpg", item.artworkHighUrl)
+        assertEquals("https://img/art-low.jpg", item.artworkLowUrl)
         assertEquals("https://img/still.jpg", item.thumbnailUrl)
         assertEquals(setOf("ep-7:2:5"), item.watchedKeys)
+    }
+
+    @Test
+    fun anUnscheduledSeriesKeepsItsArtworkRenditions() = runTest {
+        signedIn()
+        backend.withCalendar(
+            calendarItem(
+                mediaCard(
+                    itemId = "ep-1",
+                    images = images(
+                        artwork = "series-medium.jpg",
+                        artworkHigh = "series-high.jpg",
+                        artworkLow = "series-low.jpg",
+                    ),
+                    parent = parentRef("series-1"),
+                ),
+            ),
+        )
+
+        val item = service().loadCalendar(NOW).sections.single().seriesItems.single()
+
+        assertEquals("series-medium.jpg", item.artworkUrl)
+        assertEquals("series-high.jpg", item.artworkHighUrl)
+        assertEquals("series-low.jpg", item.artworkLowUrl)
     }
 
     @Test

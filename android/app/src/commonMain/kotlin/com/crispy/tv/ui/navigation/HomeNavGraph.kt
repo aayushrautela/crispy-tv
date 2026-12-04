@@ -62,6 +62,8 @@ internal fun NavGraphBuilder.addHomeNavGraph(
                             highlightEpisodeId = item.playbackItemId,
                             autoOpenEpisode = false,
                             artworkUrl = item.artworkUrl,
+                            artworkHighUrl = item.artworkHighUrl,
+                            artworkLowUrl = item.artworkLowUrl,
                             sharedElementKey = sharedElementKey,
                         )
                     )
@@ -81,6 +83,8 @@ internal fun NavGraphBuilder.addHomeNavGraph(
                             itemId = item.itemId,
                             itemType = item.type,
                             artworkUrl = item.artworkUrl,
+                            artworkHighUrl = item.artwork?.high,
+                            artworkLowUrl = item.artwork?.low,
                             sharedElementKey = sharedElementKey,
                         )
                     )
@@ -135,6 +139,8 @@ internal fun NavGraphBuilder.addHomeNavGraph(
                             itemId = item.itemId,
                             itemType = item.type,
                             artworkUrl = item.artworkUrl,
+                            artworkHighUrl = item.artworkHighUrl,
+                            artworkLowUrl = item.artworkLowUrl,
                             sharedElementKey = sharedElementKey,
                         )
                     )
@@ -189,6 +195,8 @@ internal fun NavGraphBuilder.addHomeNavGraph(
                             itemId = item.itemId,
                             itemType = item.type,
                             artworkUrl = item.artworkUrl,
+                            artworkHighUrl = item.artwork?.high,
+                            artworkLowUrl = item.artwork?.low,
                             sharedElementKey = sharedElementKey,
                         )
                     )
@@ -426,6 +434,8 @@ private fun NavHostController.navigateToCalendarEpisode(item: CalendarEpisodeIte
             highlightEpisodeId = item.highlightEpisodeId.takeIf { !item.isGroup },
             autoOpenEpisode = false,
             artworkUrl = item.artworkUrl,
+            artworkHighUrl = item.artworkHighUrl,
+            artworkLowUrl = item.artworkLowUrl,
             sharedElementKey = sharedElementKey,
         )
     )

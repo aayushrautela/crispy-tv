@@ -44,6 +44,8 @@ fun NavGraphBuilder.addRandomWheelNavGraph(
                             // details route a value it has never seen.
                             itemType = candidate.type,
                             artworkUrl = candidate.artworkUrl,
+                            artworkHighUrl = candidate.artwork?.high,
+                            artworkLowUrl = candidate.artwork?.low,
                             // No element on screen hands anything over -- the wheel is leaving
                             // as details arrives -- so there is no shared element to key on.
                             sharedElementKey = null,

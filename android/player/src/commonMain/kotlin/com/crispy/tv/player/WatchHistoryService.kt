@@ -34,6 +34,8 @@ data class CanonicalContinueWatchingItem(
     val subtitle: String? = null,
     val absoluteEpisodeNumber: Int? = null,
     val genre: String? = null,
+    val artworkHighUrl: String? = null,
+    val artworkLowUrl: String? = null,
 ) {
     val type: String
     get() = when (itemType.lowercase()) {

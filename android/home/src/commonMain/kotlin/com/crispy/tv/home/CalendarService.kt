@@ -32,6 +32,8 @@ data class CalendarEpisodeItem(
     val watchedKeys: Set<String> = emptySet(),
     val absoluteEpisodeNumber: Int? = null,
     val type: String = "show",
+    val artworkHighUrl: String? = null,
+    val artworkLowUrl: String? = null,
 )
 
 @Immutable
@@ -43,6 +45,8 @@ data class CalendarSeriesItem(
     val artworkUrl: String?,
     val sourceLabel: String?,
     val type: String = "show",
+    val artworkHighUrl: String? = null,
+    val artworkLowUrl: String? = null,
 )
 
 enum class CalendarSectionKey {
@@ -262,6 +266,8 @@ class CalendarService constructor(
             thumbnailUrl = card.images.still.high ?: card.images.still.medium ?: card.images.artwork.medium,
             watchedKeys = setOf(watchedKey),
             absoluteEpisodeNumber = null,
+            artworkHighUrl = card.images.artwork.high,
+            artworkLowUrl = card.images.artwork.low,
         )
     }
 
@@ -275,6 +281,8 @@ class CalendarService constructor(
             title = card.parent?.seriesTitle ?: card.title,
             artworkUrl = card.images.artwork.medium,
             sourceLabel = null,
+            artworkHighUrl = card.images.artwork.high,
+            artworkLowUrl = card.images.artwork.low,
         )
     }
 
